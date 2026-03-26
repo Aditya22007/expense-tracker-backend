@@ -8,8 +8,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// MongoDB Connection
-mongoose.connect("mongodb://127.0.0.1:27017/expenseDB")
+// ✅ UPDATED MongoDB Connection (Atlas)
+mongoose.connect("mongodb+srv://adityaparmar2203_db_user:hAFBuVmyw3Syhab4@cluster0.gap6gjn.mongodb.net/expenseDB?retryWrites=true&w=majority")
 .then(() => console.log("✅ MongoDB Connected"))
 .catch(err => console.log("❌ DB Error:", err));
 
@@ -34,7 +34,7 @@ const Expense = mongoose.model("Expense", ExpenseSchema);
 // ➕ Add Expense
 app.post("/add", async (req, res) => {
     try {
-        const { title, amount, date } = req.body; // ✅ FIXED
+        const { title, amount, date } = req.body;
 
         if (!title || !amount || !date) {
             return res.status(400).json({ message: "All fields required" });
@@ -43,7 +43,7 @@ app.post("/add", async (req, res) => {
         const newExpense = new Expense({
             title,
             amount,
-            date   // ✅ SAVE DATE
+            date
         });
 
         await newExpense.save();
